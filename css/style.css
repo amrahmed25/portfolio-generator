@@ -1390,7 +1390,7 @@ select.form-control {
 .modal-footer {
   display: flex !important;
   align-items: center;
-  justify-content: center;
+  justify-content: center !important;
   gap: 0.75rem;
   padding: 1rem 1.5rem;
   border-top: 1px solid var(--border);
