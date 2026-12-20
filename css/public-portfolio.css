@@ -2,7 +2,9 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
   --primary:        #2563EB;
-  --dark-blue:      #1E3A8A;
+  --primary-deep:   #1E40AF;
+  --primary-light:  #EFF6FF;
+  --dark-blue:      #1E40AF;
   --white:          #FFFFFF;
   --off-white:      #F8FAFC;
   --light-gray:     #F1F5F9;
@@ -12,7 +14,7 @@
   --radius:         12px;
 }
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Radio Canada Big', sans-serif;
   background: var(--off-white);
   color: var(--dark-text);
   min-height: 100vh;
@@ -64,9 +66,7 @@ body {
   position: sticky;
   top: 0;
   z-index: 500;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: var(--white);
   border-bottom: 1px solid var(--border);
   padding: 10px 24px;
   display: flex;
@@ -79,9 +79,10 @@ body {
   align-items: center;
   gap: 8px;
   text-decoration: none;
-  color: var(--primary);
-  font-weight: 700;
-  font-size: 0.9375rem;
+  color: var(--dark-text);
+  font-family: 'Red Hat Text', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
   flex-shrink: 0;
 }
 .share-bar__brand svg { width: 24px; height: 24px; }

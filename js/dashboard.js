@@ -1,6 +1,6 @@
 /**
  * dashboard.js
- * PortfolioHub — Dashboard Module
+ * PortfolioHub Dashboard Module
  * Handles portfolio CRUD, stats, and all dashboard UI logic.
  */
 
@@ -180,7 +180,7 @@ function renderPortfolioCard(portfolio) {
   const statusBadge = document.createElement('span');
   statusBadge.className = `portfolio-status-badge ${portfolio.is_published ? 'published' : 'draft'}`;
   statusBadge.id = `status-badge-${portfolio.id}`;
-  statusBadge.textContent = portfolio.is_published ? '● Published' : '○ Draft';
+  statusBadge.textContent = portfolio.is_published ? 'Published' : 'Draft';
   body.appendChild(statusBadge);
 
   // Title
@@ -403,7 +403,7 @@ async function togglePublish(portfolioId, currentState) {
     // Update status badge
     const badge = document.getElementById(`status-badge-${portfolioId}`);
     if (badge) {
-      badge.textContent = newState ? '● Published' : '○ Draft';
+      badge.textContent = newState ? 'Published' : 'Draft';
       badge.className = `portfolio-status-badge ${newState ? 'published' : 'draft'}`;
     }
 

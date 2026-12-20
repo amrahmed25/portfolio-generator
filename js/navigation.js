@@ -1,6 +1,6 @@
 /**
  * navigation.js
- * PortfolioHub — Navigation Module
+ * PortfolioHub Navigation Module
  * Handles navbar rendering, auth-state updates, mobile menu, and dropdown behavior.
  */
 
@@ -15,7 +15,7 @@ function getNavbarHTML() {
       <div class="nav-container">
         <!-- Logo -->
         <a href="index.html" class="nav-logo">
-          <span class="nav-logo-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></span>
+          <span class="nav-logo-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span>
           <span class="nav-logo-text">PortfolioHub</span>
         </a>
 
@@ -30,8 +30,8 @@ function getNavbarHTML() {
         <div class="nav-auth" id="nav-auth">
           <!-- Unauthenticated (default, hidden when logged in) -->
           <div class="nav-auth-guest" id="nav-auth-guest">
-            <a href="login.html" class="btn btn-ghost nav-btn-login">Login</a>
-            <a href="signup.html" class="btn btn-primary nav-btn-signup">Get Started</a>
+            <a href="login.html" class="btn btn-ghost nav-btn-login">Sign in</a>
+            <a href="signup.html" class="btn btn-primary nav-btn-signup">Create portfolio</a>
           </div>
 
           <!-- Authenticated (hidden by default) -->
@@ -352,70 +352,78 @@ function _injectNavStyles() {
   const style = document.createElement('style');
   style.id = 'nav-injected-styles';
   style.textContent = `
-    /* ── Navbar Base ── */
     .navbar {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
       z-index: 1000;
-      background: rgba(255,255,255,0.95);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: #FFFFFF;
       border-bottom: 1px solid var(--border, #E2E8F0);
-      transition: box-shadow 0.2s ease, background 0.2s ease;
+      transition: box-shadow 150ms ease-out;
     }
     .navbar.scrolled {
-      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-      background: rgba(255,255,255,0.98);
+      box-shadow: 0 1px 2px rgba(15,23,42,0.04);
     }
     .nav-container {
-      max-width: 1280px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 0 1.5rem;
+      padding: 0 24px;
       height: 64px;
       display: flex;
       align-items: center;
-      gap: 2rem;
+      justify-content: space-between;
+      gap: 24px;
     }
 
-    /* ── Logo ── */
+    /* Logo */
     .nav-logo {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 8px;
       text-decoration: none;
       flex-shrink: 0;
     }
-    .nav-logo-icon { font-size: 1.5rem; }
+    .nav-logo-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--primary, #2563EB);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
     .nav-logo-text {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--primary, #2563EB);
-      letter-spacing: -0.3px;
+      font-family: var(--font-display, 'Red Hat Text', sans-serif);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--dark-text, #0F172A);
+      letter-spacing: -0.1px;
     }
 
-    /* ── Desktop Links ── */
+    /* Desktop Links */
     .nav-links {
       display: flex;
       list-style: none;
       margin: 0;
       padding: 0;
-      gap: 0.25rem;
-      flex: 1;
+      gap: 24px;
+      align-items: center;
     }
     .nav-link {
       display: block;
-      padding: 0.4rem 0.85rem;
+      padding: 6px 2px;
       text-decoration: none;
-      font-size: 0.925rem;
+      font-size: 14px;
       font-weight: 500;
       color: var(--secondary-text, #64748B);
       border-radius: 6px;
-      transition: color 0.15s, background 0.15s;
+      transition: color 150ms ease-out;
     }
-    .nav-link:hover { color: var(--primary, #2563EB); background: #EFF6FF; }
-    .nav-link.active { color: var(--primary, #2563EB); background: #EFF6FF; font-weight: 600; }
+    .nav-link:hover { color: var(--dark-text, #0F172A); }
+    .nav-link.active { color: var(--primary, #2563EB); font-weight: 500; }
 
     /* ── Auth Section ── */
     .nav-auth { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
@@ -606,12 +614,12 @@ function _injectNavStyles() {
     }
     .nav-overlay.active { opacity: 1; }
 
-    /* ── Btn helpers (if not in global css) ── */
-    .btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.5rem 1.1rem; border-radius: 8px; font-size: 0.9rem; font-weight: 600; cursor: pointer; text-decoration: none; border: none; transition: all 0.2s ease; white-space: normal; }
-    .btn-primary { background: var(--primary, #2563EB); color: white; }
-    .btn-primary:hover { background: var(--dark-blue, #1E3A8A); transform: translateY(-1px); }
-    .btn-ghost { background: transparent; color: var(--secondary-text, #64748B); border: 1.5px solid var(--border, #E2E8F0); }
-    .btn-ghost:hover { color: var(--primary, #2563EB); border-color: var(--primary, #2563EB); background: #EFF6FF; }
+    /* Btn helpers (if not in global css) */
+    .btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.5rem 1rem; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; text-decoration: none; border: 1px solid transparent; transition: background 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out; white-space: normal; }
+    .btn-primary { background: var(--primary, #2563EB); color: #FFFFFF; border-color: var(--primary, #2563EB); }
+    .btn-primary:hover { background: var(--primary-deep, #1E40AF); border-color: var(--primary-deep, #1E40AF); }
+    .btn-ghost { background: transparent; color: var(--secondary-text, #64748B); border-color: transparent; }
+    .btn-ghost:hover { color: var(--dark-text, #0F172A); background: #F1F5F9; }
 
     /* ── Responsive ── */
     @media (max-width: 768px) {

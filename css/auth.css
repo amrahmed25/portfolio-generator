@@ -1,18 +1,16 @@
 /**
  * css/auth.css
- * PortfolioHub — Authentication Page Styles
+ * PortfolioHub Authentication Page Styles
  * Covers login.html, signup.html, and reset-password.html
  */
 
-/* ─────────────────────────────────────────
-   RESETS & BODY
-───────────────────────────────────────── */
+/* Resets & Body */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 .auth-body {
   min-height: 100vh;
   background-color: var(--off-white, #F8FAFC);
-  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans, 'Radio Canada Big', sans-serif);
   color: var(--dark-text, #0F172A);
   display: flex;
   flex-direction: column;
@@ -54,11 +52,11 @@
 }
 
 .auth-right--login {
-  background: linear-gradient(135deg, var(--dark-blue, #1E3A8A) 0%, var(--primary, #2563EB) 100%);
+  background: var(--primary-deep, #1E40AF);
 }
 
 .auth-right--signup {
-  background: linear-gradient(135deg, #1E3A8A 0%, #0284C7 60%, #2563EB 100%);
+  background: var(--primary-deep, #1E40AF);
 }
 
 .auth-right::before {
@@ -112,14 +110,23 @@
 }
 
 .auth-logo-icon {
-  font-size: 1.75rem;
-  line-height: 1;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--primary, #2563EB);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .auth-logo-text {
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: var(--primary, #2563EB);
+  font-family: var(--font-display, 'Red Hat Text', sans-serif);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.1px;
+  color: var(--dark-text, #0F172A);
 }
 
 .auth-logo--center {
@@ -132,8 +139,10 @@
    HEADINGS
 ───────────────────────────────────────── */
 .auth-title {
+  font-family: var(--font-display, 'Red Hat Text', sans-serif);
   font-size: 1.75rem;
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: -0.4px;
   color: var(--dark-text, #0F172A);
   margin-bottom: 0.35rem;
   line-height: 1.25;
@@ -213,15 +222,15 @@
 
 .form-input {
   width: 100%;
-  height: 2.875rem;
+  height: 2.625rem;
   padding: 0 2.75rem 0 2.75rem;
-  border: 1.5px solid var(--border, #E2E8F0);
-  border-radius: 10px;
-  font-size: 0.9375rem;
+  border: 1px solid var(--border, #E2E8F0);
+  border-radius: 8px;
+  font-size: 0.875rem;
   color: var(--dark-text, #0F172A);
-  background: var(--off-white, #F8FAFC);
+  background: var(--white, #FFFFFF);
   outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
   appearance: none;
   -webkit-appearance: none;
 }
